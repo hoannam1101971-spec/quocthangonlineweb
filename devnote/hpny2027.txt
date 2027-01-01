@@ -1,0 +1,12 @@
+Chúc mừng năm mới 2027
+1/1/2027
+
+commit đầu năm
+content:
+update test feeder
+update test feeder^2
+update dashboard
+update trả lời ngắn (beta)
+thêm timer
+fix quirk khi chuyển giữa các tab
+
