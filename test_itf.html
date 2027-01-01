@@ -336,7 +336,7 @@
 
         async function loadTests() {
             try {
-                const response = await fetch("test-list.json");
+                const response = await fetch("./test/test-list.json");
 
                 if (!response.ok) {
                     throw new Error("Không thể tải danh sách bài kiểm tra.");
