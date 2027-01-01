@@ -26,10 +26,16 @@ try{theme(localStorage.getItem('qt_theme')||'light')}catch(e){theme('light')}
 sw.addEventListener('change',()=>theme(sw.checked?'dark':'light'));
 function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
 async function names(){const m=new Map();try{const r=await fetch('test-list.json',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(Array.isArray(d))d.forEach(x=>{if(typeof x==='string'){const k=norm(x);m.set(k,k.replace(/[_-]+/g,' '))}else if(x&&typeof x==='object'){const f=first(x,['file','filename','href','path','id','key'],'');const k=norm(f);if(k)m.set(k,String(first(x,['name','title','label'],k)))}});else if(d&&typeof d==='object')Object.entries(d).forEach(([k,v])=>{if(typeof v==='string'){m.set(norm(k),v.replace(/\.html?$/i,''));m.set(norm(v),k.replace(/\.html?$/i,''))}else if(v&&typeof v==='object'){m.set(norm(first(v,['file','filename','href','path','id','key'],k)),String(first(v,['name','title','label'],k)))}})}catch(e){console.warn('Không tải được test-list.json; dùng tên khóa test.')}return m}
-function testKey(r){return String(first(r,['testId','testKey','test','filename','id'],''))}
-function testName(r,m){const k=norm(testKey(r));return m.get(k)||String(first(r,['testName','name','title'],k||'Bài kiểm tra'))}
+function testKey(r){return String(first(r,['testId','testKey','test','filename'],first(r?.metadata,['testId','testKey','test','filename','id'],'')))}
+function testName(r,m){const k=norm(testKey(r));return String(first(r?.metadata,['testName','name','title'],first(r,['testName','name','title'],m.get(k)||k||'Bài kiểm tra')))}
 function arr(v){if(Array.isArray(v))return v;if(v&&Array.isArray(v.questions))return v.questions;if(v&&Array.isArray(v.items))return v.items;return[]}
-function section(r,type){return first(r,type==='tn'?['tn','multipleChoice','mcq','tracNghiem']:['ds','trueFalse','tf','dungSai'],[])}
+function section(r,type){
+ const aliases={tn:['tn','multipleChoice','mcq','tracNghiem'],ds:['ds','trueFalse','tf','dungSai'],tln:['tln','shortAnswer','shortAnswers','traLoiNgan']};
+ const sections=Array.isArray(r?.sections)?r.sections:[];
+ const found=sections.find(s=>s&&String(first(s,['type','id','key','kind'],'')).toLowerCase()===type);
+ if(found)return found;
+ return first(r,aliases[type]||[type],[]);
+}
 function truth(v){return v===true||v===1||['true','t','đúng','dung','correct'].includes(String(v??'').trim().toLowerCase())}
 function qText(q){return typeof q==='string'?q:String(first(q,['question','text','prompt','content','statement'],'Câu hỏi chưa có nội dung'))}
 function aText(a){return a&&typeof a==='object'?String(first(a,['text','label','content','value'],'')):String(a??'')}
@@ -38,12 +44,103 @@ const opts=arr(first(q,['options','choices','answers','statements'],[]));let lis
 if(opts.length)list='<ol class="answers">'+opts.map((a,j)=>{const t=aText(a),val=a&&typeof a==='object'?first(a,['id','key','value','letter'],j):j;const sel=chosen!==null&&[String(val),String(j),String.fromCharCode(65+j),t].includes(String(chosen));const explicit=a&&typeof a==='object'?first(a,['isCorrect','correct']):null;const corr=(explicit!==null&&truth(explicit))||(answer!==null&&[String(val),String(j),String.fromCharCode(65+j),t].includes(String(answer)));let cls=sel?'chosen ':'';if(corr)cls+='correct ';if(sel&&!corr&&ok===false)cls+='wrong ';return '<li class="'+cls.trim()+'">'+esc(t)+(sel?' — đã chọn':'')+(corr?' — đáp án đúng':'')+'</li>'}).join('')+'</ol>';
 const label=ok===null?'Chưa có dữ liệu chấm câu này':ok?'Đúng':'Sai';
 return '<article class="q"><div class="qhead"><div class="qtext">Câu '+(i+1)+'. '+esc(qText(q))+'</div><span class="badge '+(ok===true?'good':ok===false?'bad':'')+'">'+label+'</span></div>'+list+(!opts.length?'<p class="note">Lựa chọn đã lưu: '+esc(chosen===null?'Chưa lưu lựa chọn':typeof chosen==='object'?JSON.stringify(chosen):chosen)+(answer!==null?' · Đáp án đúng: '+esc(aText(answer)):'')+'</p>':'')+'</article>'}
-function sectionHTML(title,data,type){const qs=arr(data);return '<h3>'+title+' ('+qs.length+' câu)</h3>'+(qs.length?qs.map((q,i)=>question(q,i,type)).join(''):'<p class="note">Chưa có dữ liệu chi tiết cho phần này.</p>')}
-function render(records,m){count.textContent=records.length+' bản lưu';if(!records.length){out.innerHTML='<div class="panel empty"><strong>Chưa có kết quả nào được lưu</strong>Sau khi làm bài, nhấn nút lưu kết quả ở trang đề kiểm tra. Kết quả được lưu trên trình duyệt và thiết bị này.</div>';return}
-out.innerHTML=records.map((r,i)=>{const s=r.score&&typeof r.score==='object'?r.score:{};const correct=Number(first(s,['correct','earned'],first(r,['correct','scoreCorrect'],0)))||0,total=Number(first(s,['total','max'],first(r,['total','totalQuestions'],0)))||0,pct=first(s,['percentage','percent'],total?Math.round(correct/total*100):null);const tn=section(r,'tn'),ds=section(r,'ds'),tq=arr(tn),dq=arr(ds);const tc=first(r,['tnCorrect','multipleChoiceCorrect']);const dc=first(r,['dsCorrect','trueFalseCorrect']);const when=first(r,['completedAt','savedAt','timestamp','date']);const date=when&&!Number.isNaN(new Date(when).getTime())?new Date(when).toLocaleString('vi-VN'):when||'Không có thời gian lưu';const det='detail-'+i;
-return '<article class="result"><div class="top"><div><p class="title">'+esc(testName(r,m))+'</p><div class="meta">'+esc(date)+'</div></div><div class="score">'+(total?correct+'/'+total+' điểm':correct+' điểm')+' · '+(pct===null?'—':esc(pct)+'%')+'</div></div><div class="pills"><span class="pill">TN đúng: '+esc(tc===null?(tq.length?'—':'—'):tc)+'/'+(tq.length||'—')+'</span><span class="pill">ĐS đúng: '+esc(dc===null?(dq.length?'—':'—'):dc)+'/'+(dq.length||'—')+'</span></div><div class="actions"><button class="secondary toggle" data-target="'+det+'" aria-expanded="false">Xem chi tiết</button><button class="delete del" data-index="'+i+'">Xóa kết quả</button></div><section class="details" id="'+det+'" hidden><p class="note">Câu hỏi và lựa chọn hiển thị theo thứ tự được lưu. Lựa chọn đã chọn có viền xanh; đáp án đúng được tô xanh.</p>'+sectionHTML('Trắc nghiệm',tn,'tn')+sectionHTML('Đúng / Sai',ds,'ds')+(!tq.length&&!dq.length?'<p class="note">Bản lưu này chưa có dữ liệu câu hỏi và lựa chọn. Trang đề cần lưu snapshot câu hỏi theo thứ tự gốc để xem lại đầy đủ.</p>':'')+'</section></article>'}).join('');
-out.querySelectorAll('.toggle').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.target),open=el.hidden;el.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Ẩn chi tiết':'Xem chi tiết'}));
-out.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.index),items=read();if(!items[i])return;if(!confirm('Xóa bản lưu kết quả "'+testName(items[i],m)+'"? Thao tác này không thể hoàn tác.'))return;items.splice(i,1);try{localStorage.setItem(KEY,JSON.stringify(items));render(items,m)}catch(e){alert('Không thể cập nhật bộ nhớ trình duyệt.')}}))}
+function additionalDataHTML(r){
+ const known=new Set(['schemaVersion','id','metadata','summary','sections','details','testId','testName','name','title','completedAt','savedAt','timestamp','date','duration','durationSeconds','score','tnCorrect','dsCorrect','tlnCorrect','tn','ds','tln']);
+ const extra={};Object.keys(r||{}).forEach(k=>{if(!known.has(k))extra[k]=r[k]});
+ let html='';
+ if(Object.keys(extra).length)html+='<h3>Dữ liệu bổ sung từ feeder</h3><article class="q"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">'+esc(JSON.stringify(extra,null,2))+'</pre></article>';
+ if(r?.details&&typeof r.details==='object'&&Object.keys(r.details).length)html+='<h3>Thông tin chi tiết bổ sung</h3><article class="q"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">'+esc(JSON.stringify(r.details,null,2))+'</pre></article>';
+ return html;
+}
+function allDetailsHTML(r){
+ let html='';
+ if(Array.isArray(r?.sections))html=r.sections.map(genericSectionHTML).join('')||'<p class="note">Bản lưu chưa có phần chi tiết.</p>';
+ else {
+  const tn=section(r,'tn'),ds=section(r,'ds'),tln=section(r,'tln');
+  html=sectionHTML('Trắc nghiệm',tn,'tn')+sectionHTML('Đúng / Sai',ds,'ds')+sectionHTML('Trả lời ngắn',tln,'tln');
+ }
+ return html+additionalDataHTML(r);
+}
+function formatDuration(value){
+ const n=Math.max(0,Number(value)||0),h=Math.floor(n/3600),m=Math.floor((n%3600)/60),sec=Math.floor(n%60);
+ return [h,m,sec].map(x=>String(x).padStart(2,'0')).join(':');
+}
+function resultSummary(r){
+ const sum=r&&r.summary&&typeof r.summary==='object'?r.summary:{};
+ const old=r&&r.score&&typeof r.score==='object'?r.score:{};
+ const correct=first(sum,['correct','earned'],first(old,['correct','earned'],first(r,['scoreCorrect','correct'],typeof r.score==='number'?r.score:0)));
+ const total=first(sum,['total','max'],first(old,['total','max'],first(r,['totalQuestions','total'],0)));
+ const percentage=first(sum,['percentage','percent'],first(old,['percentage','percent'],Number(total)>0?Math.round(Number(correct)/Number(total)*100):null));
+ const duration=first(sum,['duration','durationSeconds'],first(r,['duration','durationSeconds'],null));
+ return {correct:Number(correct)||0,total:Number(total)||0,percentage,duration};
+}
+function renderStatement(statement,i){
+ const text=qText(statement), chosen=first(statement,['selectedAnswer','userAnswer','chosenAnswer','answer','selected']);
+ const answer=first(statement,['correctAnswer','expectedAnswer','answerKey']);
+ const flag=first(statement,['isCorrect','correctlyAnswered','result']);
+ const ok=flag!==null?truth(flag):(chosen!==null&&answer!==null?String(chosen)===String(answer):null);
+ return '<article class="q"><div class="qhead"><div class="qtext">Nhận định '+(i+1)+'. '+esc(text)+'</div><span class="badge '+(ok===true?'good':ok===false?'bad':'')+'">'+(ok===null?'Chưa có dữ liệu chấm':ok?'Đúng':'Sai')+'</span></div><p class="note">Đã chọn: '+esc(chosen===null?'Chưa trả lời':aText(chosen))+(answer!==null?' · Đáp án đúng: '+esc(aText(answer)):'')+'</p></article>';
+}
+function sectionHTML(title,data,type){
+ const qs=arr(data),note=first(data,['note','description','instructions'],'');
+ let html='<h3>'+esc(title)+(qs.length?' ('+qs.length+' câu)':'')+'</h3>'+(note?'<div class="q"><div class="qtext">'+esc(note)+'</div></div>':'');
+ if(!qs.length)return html+'<p class="note">Chưa có dữ liệu chi tiết cho phần này.</p>';
+ if(type==='ds'){
+  return html+qs.map((q,i)=>{
+   if(typeof q==='string')return question(q,i,type);
+   const statements=arr(first(q,['statements','items','questions'],[]));
+   if(!statements.length)return question(q,i,type);
+   return '<article class="q"><div class="qtext">Câu '+(i+1)+'. '+esc(qText(q))+'</div>'+statements.map(renderStatement).join('')+'</article>';
+  }).join('');
+ }
+ return html+qs.map((q,i)=>question(q,i,type)).join('');
+}
+function genericSectionHTML(s,i){
+ const type=String(first(s,['type','id','key','kind'],'section-'+i)).toLowerCase();
+ const title=String(first(s,['title','name','label'],type));
+ const aliases={multiplechoice:'tn',mcq:'tn',tracnghiem:'tn',truefalse:'ds',tf:'ds',dungsai:'ds',shortanswer:'tln',shortanswers:'tln',traloinngan:'tln'};
+ const mapped=aliases[type]||type;
+ if(['tn','ds','tln'].includes(mapped))return sectionHTML(title,s,mapped);
+ const payload={...s};delete payload.title;delete payload.name;delete payload.label;
+ return '<h3>'+esc(title)+'</h3><article class="q"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">'+esc(JSON.stringify(payload,null,2))+'</pre></article>';
+}
+function additionalDataHTML(r){
+ const known=new Set(['schemaVersion','id','metadata','summary','sections','details','testId','testName','name','title','completedAt','savedAt','timestamp','date','duration','durationSeconds','score','tnCorrect','dsCorrect','tlnCorrect','tn','ds','tln']);
+ const extra={};Object.keys(r||{}).forEach(k=>{if(!known.has(k))extra[k]=r[k]});
+ let html='';
+ if(Object.keys(extra).length)html+='<h3>Dữ liệu bổ sung từ feeder</h3><article class="q"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">'+esc(JSON.stringify(extra,null,2))+'</pre></article>';
+ if(r?.details&&typeof r.details==='object'&&Object.keys(r.details).length)html+='<h3>Thông tin chi tiết bổ sung</h3><article class="q"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">'+esc(JSON.stringify(r.details,null,2))+'</pre></article>';
+ return html;
+}
+function allDetailsHTML(r){
+ let html='';
+ if(Array.isArray(r?.sections))html=r.sections.map(genericSectionHTML).join('')||'<p class="note">Bản lưu chưa có phần chi tiết.</p>';
+ else {
+  html=sectionHTML('Trắc nghiệm',section(r,'tn'),'tn')+sectionHTML('Đúng / Sai',section(r,'ds'),'ds')+sectionHTML('Trả lời ngắn',section(r,'tln'),'tln');
+ }
+ return html+additionalDataHTML(r);
+}
+function render(records,m){
+ count.textContent=records.length+' bản lưu';
+ if(!records.length){out.innerHTML='<div class="panel empty"><strong>Chưa có kết quả nào được lưu</strong>Sau khi làm bài, nhấn nút lưu kết quả ở trang đề kiểm tra. Kết quả được lưu trên trình duyệt và thiết bị này.</div>';return;}
+ out.innerHTML=records.map((r,i)=>{
+  r=r&&typeof r==='object'?r:{};
+  const sum=resultSummary(r),tn=section(r,'tn'),ds=section(r,'ds'),tln=section(r,'tln');
+  const tq=arr(tn),dq=arr(ds),lq=arr(tln);
+  const tc=first(r,['tnCorrect','multipleChoiceCorrect'],first(r?.summary,['tnCorrect'],null));
+  const dc=first(r,['dsCorrect','trueFalseCorrect'],first(r?.summary,['dsCorrect'],null));
+  const lc=first(r,['tlnCorrect','shortAnswerCorrect'],first(r?.summary,['tlnCorrect'],null));
+  const when=first(r?.metadata,['completedAt','submittedAt','savedAt','timestamp'],first(r,['completedAt','savedAt','timestamp','date']));
+  const date=when&&!Number.isNaN(new Date(when).getTime())?new Date(when).toLocaleString('vi-VN'):when||'Không có thời gian lưu';
+  const det='detail-'+i, hasSections=Array.isArray(r.sections);
+  const pills='<span class="pill">TN đúng: '+esc(tc===null?'—':tc)+'/'+(tq.length||'—')+'</span><span class="pill">ĐS đúng: '+esc(dc===null?'—':dc)+'/'+(dq.length||'—')+'</span><span class="pill">TLN đúng: '+esc(lc===null?'—':lc)+'/'+(lq.length||'—')+'</span>'+(sum.duration!==null?'<span class="pill">Thời gian: '+esc(typeof sum.duration==='number'?formatDuration(sum.duration):sum.duration)+'</span>':'');
+  const scoreText=sum.total?esc(sum.correct)+'/'+esc(sum.total)+' điểm':(sum.percentage!==null?esc(sum.percentage)+'%':'Chưa có điểm tổng hợp');
+  const pctText=sum.total>0&&sum.percentage!==null?' · '+esc(sum.percentage)+'%':'';
+  return '<article class="result"><div class="top"><div><p class="title">'+esc(testName(r,m))+'</p><div class="meta">'+esc(date)+'</div></div><div class="score">'+scoreText+pctText+'</div></div><div class="pills">'+pills+'</div><div class="actions"><button class="secondary toggle" data-target="'+det+'" aria-expanded="false">Xem chi tiết</button><button class="delete del" data-index="'+i+'">Xóa kết quả</button></div><section class="details" id="'+det+'" hidden><p class="note">Câu hỏi và lựa chọn hiển thị theo dữ liệu đã lưu. Trường chưa được hỗ trợ vẫn được giữ lại và hiển thị ở dạng dữ liệu tổng quát.</p>'+allDetailsHTML(r)+((!tq.length&&!dq.length&&!lq.length&&!hasSections)?'<p class="note">Bản lưu này chưa có dữ liệu câu hỏi chi tiết.</p>':'')+'</section></article>';
+ }).join('');
+ out.querySelectorAll('.toggle').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.target),open=el.hidden;el.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Ẩn chi tiết':'Xem chi tiết'}));
+ out.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.index),items=read();if(!items[i])return;if(!confirm('Xóa bản lưu kết quả "'+testName(items[i],m)+'"? Thao tác này không thể hoàn tác.'))return;items.splice(i,1);try{localStorage.setItem(KEY,JSON.stringify(items));render(items,m)}catch(e){alert('Không thể cập nhật bộ nhớ trình duyệt.')}}));
+}
 async function refresh(){render(read(),await names())}
 document.getElementById('refresh').addEventListener('click',refresh);window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)refresh()});refresh();
 })();

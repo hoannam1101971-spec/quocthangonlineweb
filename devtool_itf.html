@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Công cụ quản trị | QT Online Web</title>
+<script>
+(function(){try{var s=localStorage.getItem("qt_theme"),p=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",(s==="dark"||s==="light")?s:(p?"dark":"light"));}catch(e){}})();
+</script>
+<style>
+:root{--bg-page:#f0f2f5;--bg-card:#fff;--text-primary:#000;--text-heading:#2457a7;--text-muted:#888;--btn-bg:#2457a7;--btn-hover:#194580;--btn-text:#fff;--card-shadow:0 4px 12px rgba(0,0,0,.08);--switch-bg:#fff;--switch-border:rgba(36,87,167,.18);--switch-text:#2457a7;--track-off:#cbd5e1;--track-on:#2457a7;--thumb-bg:#fff;--input-bg:#fff;--input-border:#cbd5e1;--input-focus:#2457a7;--error:#b91c1c}
+html[data-theme="dark"]{--bg-page:#0f172a;--bg-card:#1e293b;--text-primary:#e2e8f0;--text-heading:#60a5fa;--text-muted:#94a3b8;--btn-bg:#2457a7;--btn-hover:#3b82f6;--btn-text:#fff;--card-shadow:0 4px 16px rgba(0,0,0,.45);--switch-bg:#1e293b;--switch-border:rgba(96,165,250,.35);--switch-text:#e2e8f0;--track-off:#475569;--track-on:#60a5fa;--thumb-bg:#fff;--input-bg:#0f172a;--input-border:#475569;--input-focus:#60a5fa;--error:#fca5a5}
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--bg-page);color:var(--text-primary);margin:0;min-height:100vh;padding:76px 20px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background-color .2s,color .2s}
+.theme-switch{position:fixed;top:16px;right:16px;z-index:100;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;background:var(--switch-bg);color:var(--switch-text);border:1px solid var(--switch-border);border-radius:999px;box-shadow:var(--card-shadow);font:bold 13px Arial,sans-serif;cursor:pointer;transition:all .2s}
+.theme-switch:hover{transform:translateY(-1px)}
+.theme-switch-track{position:relative;width:38px;height:22px;border-radius:999px;background:var(--track-off);flex-shrink:0}
+.theme-switch-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--thumb-bg);box-shadow:0 1px 3px #0004;transition:transform .2s}
+html[data-theme="dark"] .theme-switch-track{background:var(--track-on)}
+html[data-theme="dark"] .theme-switch-thumb{transform:translateX(16px)}
+.container{width:100%;max-width:480px;margin:0 auto}
+.card{background:var(--bg-card);border-radius:12px;box-shadow:var(--card-shadow);padding:30px 28px;text-align:center}
+h1{color:var(--text-heading);font-size:26px;line-height:1.35;margin:0 0 8px}
+.subtitle{color:var(--text-muted);font-size:12px;margin:0 0 25px}
+label{display:block;text-align:left;font-size:14px;font-weight:bold;margin-bottom:8px}
+input[type=password]{width:100%;padding:13px 14px;border:1px solid var(--input-border);border-radius:8px;background:var(--input-bg);color:var(--text-primary);font:15px Arial,sans-serif;outline:none}
+input[type=password]:focus{border-color:var(--input-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--input-focus) 18%,transparent)}
+button[type=submit],.back-button{display:block;width:100%;padding:14px 18px;border:0;border-radius:8px;background:var(--btn-bg);color:var(--btn-text);font-size:15px;font-weight:bold;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s,transform .2s;margin-top:15px}
+button[type=submit]:hover,.back-button:hover{background:var(--btn-hover);transform:translateY(-2px)}
+button[type=submit]:disabled{opacity:.65;cursor:wait;transform:none}
+.message{min-height:20px;margin:12px 0 0;color:var(--error);font-size:13px;line-height:1.5}
+.back-button{margin-top:12px}
+@media(max-width:480px){body{padding:68px 12px 24px}.theme-switch{top:12px;right:12px;padding:7px 12px;font-size:12px;gap:8px}.card{padding:25px 19px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<button type="button" id="dark-mode-switch" class="theme-switch" role="switch" aria-checked="false" aria-label="Chế độ tối"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span><span>Chế độ tối</span></button>
+<main class="container"><section class="card">
+<h1>Nhập mật khẩu quản trị viên để tiếp tục</h1>
+<p class="subtitle">QT online web · phiên bản beta 4</p>
+<form id="auth-form">
+<label for="admin-password">Mật khẩu quản trị viên</label>
+<input id="admin-password" name="password" type="password" autocomplete="current-password" required autofocus>
+<button id="submit-button" type="submit">Tiếp tục</button>
+<p id="message" class="message" role="status" aria-live="polite"></p>
+</form>
+<a class="back-button" href="index.html">Trở về trang chủ</a>
+</section></main>
+<script>
+(function(){
+ const key="qt_theme",btn=document.getElementById("dark-mode-switch");
+ function theme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"}
+ function sync(t){btn.setAttribute("aria-checked",String(t==="dark"))}
+ function set(t){t=t==="dark"?"dark":"light";document.documentElement.setAttribute("data-theme",t);sync(t);try{localStorage.setItem(key,t)}catch(e){}}
+ sync(theme());btn.addEventListener("click",()=>set(theme()==="dark"?"light":"dark"));
+ window.addEventListener("storage",e=>{if(e.key===key&&(e.newValue==="dark"||e.newValue==="light")){document.documentElement.setAttribute("data-theme",e.newValue);sync(e.newValue)}});
+})();
+const form=document.getElementById("auth-form"),input=document.getElementById("admin-password"),submit=document.getElementById("submit-button"),message=document.getElementById("message");
+async function readTextFile(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error("Không thể đọc "+path);return(await r.text()).replace(/^\uFEFF/,"").trim()}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();message.textContent="";submit.disabled=true;submit.textContent="Đang kiểm tra...";
+ try{
+  const [expected,target]=await Promise.all([readTextFile("devtool/83t9vuAE15Dh4.txt"),readTextFile("devtool/I26D1AOvE1nt8olm2.txt")]);
+  if(!expected)throw new Error("File mật khẩu đang trống.");
+  if(!/^[a-zA-Z0-9_-]+\.html$/i.test(target))throw new Error("Tên trang đích đến không hợp lệ.");
+  if(input.value===expected){window.location.href="devtool/"+target;return}
+  message.textContent="Mật khẩu không chính xác. Vui lòng thử lại.";input.value="";input.focus();
+ }catch(err){console.error(err);message.textContent=err.message||"Đã xảy ra lỗi khi kiểm tra mật khẩu."}
+ finally{submit.disabled=false;submit.textContent="Tiếp tục"}
+});
+</script>
+</body>
+</html>
