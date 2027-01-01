@@ -1,0 +1,366 @@
+tn
+During a scholarship-document check, you ____ three notarized copies; one scanned version would have been enough.
+needn't have submitted
+didn't need to submit
+must have submitted
+shouldn't submit
+
+Because the hearing moved online and the witnesses stayed at home, they ____ the registry office.
+didn't need to visit
+needn't have visited
+must have visited
+shouldn't have visited
+
+The secure cabinet was left open and only Minh had the access code; he ____ it unlocked.
+must have left
+might leave
+should have left
+can't have left
+
+The audit trail shows a revision at 18:42, so the database entry ____ after the hearing ended.
+must have been altered
+may alter
+should be altering
+can't have altered
+
+Her passport confirms she was in Seoul that day, so she ____ the committee meeting in person.
+can't have attended
+might have attended
+should have attended
+must attend
+
+The attachment is missing from the archive; it ____ during the migration, but the logs are incomplete.
+might have been lost
+must have been lost
+should have lost
+can't have been lost
+
+The consultation rules required advance notice, so the ministry ____ local residents before approving the plan.
+should have notified
+must notify
+may notify
+needn't have notified
+
+The report was still provisional; the analyst ____ it to the media before verification.
+shouldn't have circulated
+couldn't have circulated
+needn't circulate
+might circulate
+
+A routine backup ____ several weeks of reconstruction after the server failure.
+could have saved
+must save
+may have saving
+should be saving
+
+I ____ the findings after peer review, but the chair announced them immediately.
+would rather have presented
+should present
+might have present
+must have presented
+
+The external auditor ____ all three whistle-blowers before filing the final report, yet one was never contacted.
+was supposed to have interviewed
+might well have interviewed
+needn't have interviewed
+is liable to interview
+
+With both main bridges closed for repairs, traffic ____ sharply on the riverside route this weekend.
+is bound to increase
+might well have increased
+ought to have increased
+needn't increase
+
+New recruits ____ the two reporting codes unless the forms are redesigned more clearly.
+are liable to confuse
+must have confused
+ought to have confused
+would rather confuse
+
+Given the last-minute change in the evidence, the panel ____ a different conclusion if it had reconvened.
+might well have reached
+is bound to reach
+didn't need to reach
+should reach
+
+The firewall log shows continuous test traffic from 01:00 to 04:00; someone ____ the system throughout that period.
+must have been testing
+could test
+is liable to test
+needn't have tested
+
+Since the appendix was optional and Lan left it out, she ____ it for the application.
+didn't need to translate
+needn't have translated
+must have translated
+shouldn't translate
+
+Nam translated the optional appendix anyway, although an English version had already been accepted. He ____ it.
+needn't have translated
+didn't need to translate
+can't have translated
+must have translated
+
+The server was offline from 09:00 to 11:00, so the confirmation email ____ at 09:30.
+can't have been sent
+should have been sent
+might have been sent
+must have been sent
+
+Three independent sensors recorded the same spike, so the equipment ____ a genuine pressure surge.
+must have detected
+may detect
+could detect
+shouldn't have detected
+
+One folder is still unaccounted for after the office move; it ____ in the temporary storage room.
+may have been misplaced
+must misplace
+can't have misplaced
+should be misplaced
+
+The board was legally required to publish the reasons for its decision, but it failed to do so. It ____ them.
+ought to have published
+might well publish
+is liable to publish
+didn't need to publish
+
+Uploading the confidential list to a public folder was a serious error. The administrator ____ it there.
+shouldn't have stored
+needn't have stored
+couldn't store
+is bound to store
+
+A backup generator ____ the data centre online during the power cut, but none had been installed.
+could have kept
+must keep
+would rather keep
+may have keeping
+
+I ____ the announcement until the legal team had reviewed the wording, but the director released it that morning.
+would rather have postponed
+must have postponed
+didn't need to postpone
+am liable to postpone
+
+The new reporting rule applies to every contractor and is therefore ____ operating costs across the sector.
+bound to affect
+might well have affected
+should have affected
+needn't affect
+
+In the disciplinary review, the chair ____ the exception clause; otherwise, she would not have rejected the only eligible appeal.
+must have overlooked
+must had overlooked
+must be overlooked
+must have overlook
+
+The licence ____ before the mandatory inspection took place; the dates rule that out.
+can't have been approved
+can't be approved
+couldn't had approved
+can't have approve
+
+After the emergency meeting, the threshold ____ without a formal vote.
+might well have changed
+might well had changed
+might have well changed
+might well change
+
+The agency ____ applicants about the change before closing the portal.
+ought to have warned
+ought have warned
+ought to warned
+ought to have warn
+
+You ____ six printed maps; the venue supplied a digital display.
+needn't have ordered
+needn't to have ordered
+didn't need have ordered
+needn't ordered
+
+The flight records show no departure until 2 a.m.; the inspection team ____ at the airport for hours.
+must have been waiting
+must had been waiting
+must have waiting
+must be wait
+
+Before voting, the committee should ____ the independent evidence more carefully.
+have examined
+had examined
+examined
+have examine
+
+The final paragraph may ____ during the export to PDF.
+have been truncated
+have truncated
+be have truncated
+had been truncated
+
+The witness list was supposed ____ by legal counsel before it was released publicly.
+to have been checked
+to have checked
+have been checked
+to have been check
+
+Under heavy traffic, the legacy server is liable ____ without warning.
+to crash
+crashing
+to have crashed
+crash
+
+You booked a courier even though electronic delivery had already been accepted. You ____ a courier.
+needn't have booked
+didn't need book
+mustn't have booked
+couldn't have booked
+
+Because the system imported the figures automatically and staff made no manual entries, they ____ the data again.
+didn't need to enter
+needn't have entered
+shouldn't have entered
+mustn't enter
+
+The only person who knew the revised password was the systems manager; she ____ the access code to the team.
+can't have given
+must have given
+may give
+should give
+
+The parcel was scanned in Singapore at 14:00, so the branch in Hanoi ____ it at noon the same day.
+can't have received
+shouldn't receive
+needn't have received
+may have received
+
+With several pages missing from the digital bundle, the reviewers ____ the key appendix during initial screening.
+might well have overlooked
+might have well overlooked
+might well overlooked
+might well be overlook
+
+Before changing the admission formula, the university ____ written approval from the regulator.
+should have obtained
+should obtained
+should have obtain
+should had obtained
+
+The editor released the unverified transcript to the press. She ____ it before checking the recording.
+shouldn't have published
+needn't publish
+couldn't have published
+is liable to publish
+
+A simple checksum test ____ the corrupted archive before it was distributed.
+could have identified
+must identify
+would rather identify
+may identifying
+
+I ____ the dispute through mediation, but the chair moved straight to a formal hearing.
+would rather have resolved
+would rather resolve
+would have rather resolved
+rather would have resolved
+
+The merger plan was supposed ____ every regional office before the board vote, but two branches received nothing.
+to have reached
+have reached
+to have reach
+to reached
+
+With only one supplier left in the market, prices are ____ further next quarter.
+bound to rise
+liable to have risen
+might well have risen
+should have risen
+
+Applicants who leave required fields blank are liable ____ an automatic rejection.
+to receive
+receiving
+to have received
+receive
+
+The duplicate record ____ from an earlier draft during the database merge; there is no definitive log.
+might have been copied
+must copy
+should have copied
+can't have copied
+
+The audio waveform shows uninterrupted speech for nearly two hours; the panel ____ the witness without a break.
+must have been questioning
+must be questioned
+should have questioned
+needn't question
+
+The witness only learned of the policy in June, so she ____ about it at the March meeting.
+couldn't possibly have known
+might well have known
+ought to have known
+is bound to know
+/tn
+
+tln
+<c>
+Rewrite each sentence so that it means almost the same as the original. Use the word in brackets without changing it. Write BETWEEN THREE AND FIVE WORDS in the blank, including the given word.
+</c>
+The archivist photocopied the entire file, although the digital copy was sufficient. (NEED) → The archivist ____ the entire file.
+need not have photocopied
+
+Only Lan had the key, so I am certain she ____ before leaving. (MUST)
+must have locked the cabinet
+
+It is impossible that the permit was issued on Sunday because the office was closed. (CANNOT) → The permit ____ on Sunday because the office was closed.
+cannot have been issued
+
+Perhaps the sensor was damaged by the sudden power surge. (MAY) → The sensor ____ by the sudden power surge.
+may have been damaged
+
+You were wrong not to back up the database before installing the update. (SHOULD) → You ____ the database before installing the update.
+should have backed up
+
+It would have been better if the committee had disclosed the conflict earlier. (OUGHT) → The committee ____ the conflict earlier.
+ought to have disclosed
+
+I preferred to question the witness privately, but the session remained public. (RATHER) → I ____ the witness privately.
+would rather have questioned
+
+The filter was expected to remove duplicate entries automatically, but it failed. (SUPPOSED) → The filter ____ duplicate entries automatically.
+was supposed to have removed
+
+A second review had the potential to catch the numerical error before publication. (COULD) → A second review ____ the numerical error before publication.
+could have caught
+
+There was no requirement for Huy to travel to campus, so he joined online. (NEED) → Huy ____ to campus, so he joined online.
+did not need to travel
+
+She brought printed slides even though the projector already contained the file. (HAVE) → She ____ printed slides.
+need not have brought
+
+It is impossible that the audit team finished the full review in twenty minutes. (CAN'T) → The audit team ____ the full review in twenty minutes.
+can't have finished
+
+I am sure the clerk entered the wrong account number. (MUST) → The clerk ____ the wrong account number.
+must have entered
+
+It is quite possible that the package remained at the sorting centre overnight. (MIGHT) → The package ____ at the sorting centre overnight.
+might well have remained
+
+The authority failed to warn residents before the road closure began. (SHOULD) → The authority ____ residents before the road closure began.
+should have warned
+
+Publishing the participants' names without consent was a mistake. (SHOULDN'T) → The researcher ____ the participants' names without consent.
+shouldn't have published
+
+The scheduler was expected to send reminders automatically, but none were sent. (SUPPOSED) → The scheduler ____ reminders automatically.
+was supposed to have sent
+
+A clearer label might have prevented the dosage mix-up. (COULD) → A clearer label ____ the dosage mix-up.
+could have prevented
+
+Perhaps the reviewers missed a contradiction in the final paragraph. (MAY) → The reviewers ____ a contradiction in the final paragraph.
+may have missed
+
+I am sure the technicians were monitoring the network throughout the outage. (MUST) → The technicians ____ the network throughout the outage.
+must have been monitoring
+/tln

@@ -1,0 +1,425 @@
+tn
+After reviewing the pilot results, the panel recommended that the screening rule ______ the next intake.
+be simplified
+is simplified
+was simplified
+to be simplified
+
+The regulator insisted that every licensed operator ______ the original transaction logs for seven years.
+retain
+retains
+retained
+to retain
+
+Given the safety implications, it is vital that each sensor ______ independently before installation.
+be tested
+is tested
+was tested
+to be tested
+
+The audit team proposed that the external consultant ______ access only to anonymized records.
+have
+has
+had
+to have
+
+The chair demanded that no draft ______ outside the review group before approval.
+circulate
+circulates
+circulated
+to circulate
+
+The board requested that the disputed calculation ______ by a second analyst.
+be checked
+is checked
+was checking
+to check
+
+Counsel advised that the supplier ______ the unedited files until the appeal period expired.
+preserve
+preserves
+preserved
+to preserve
+
+The review committee urged that the ministry ______ the exemption before renewing it.
+reconsider
+reconsiders
+reconsidered
+to reconsider
+
+It is imperative that the backup server ______ online throughout the migration.
+remain
+remains
+remained
+to remain
+
+The recommendation that the licence ______ for six months was accepted unanimously.
+be extended
+is extended
+was extended
+to extend
+
+The requirement that all source documents ______ available for inspection remains in force.
+remain
+remains
+remained
+to remain
+
+The chair asked that the witness ______ the room before signing the final statement.
+not leave
+does not leave
+did not leave
+not to leave
+
+The authority proposed that the revised protocol ______ legal review before publication.
+should undergo
+should to undergo
+should underwent
+would undergo
+
+To reduce the risk of identification, the raw images were blurred lest any participant ______ recognizable.
+become
+becomes
+became
+to become
+
+The documents were numbered separately lest pages ______ mixed during scanning.
+should become
+would become
+became
+will become
+
+Because no new subject was needed, the auditors suggested ______ the launch by five working days.
+delaying
+to delay
+the team to delay
+that delaying
+
+The legal adviser recommended ______ the original correspondence before responding publicly.
+reviewing
+to review
+the director to review
+reviewed
+
+The chair proposed ______ the disputed item until independent figures were available.
+deferring
+to defer
+the members to defer
+deferred
+
+Counsel advised the contractor ______ a complete copy of the original database.
+to preserve
+preserving
+preserve
+that preserving
+
+For long-term archiving, the guidance advises ______ two encrypted copies in separate locations.
+keeping
+to keep
+staff to keep
+kept
+
+The mediator urged both parties ______ revised cost estimates before the next session.
+to submit
+submitting
+submit
+that submitting
+
+The protocol requires contractors ______ any serious incident within twenty-four hours.
+to report
+reporting
+report
+that reporting
+
+The temporary licence permits operators ______ encrypted backups off-site.
+to store
+storing
+store
+that store
+
+The revised policy permits ______ encrypted backups off-site when the primary site is unavailable.
+storing
+to store
+operators store
+stored
+
+The security rules forbid staff ______ personal cloud accounts for case material.
+to use
+using to
+use
+that use
+
+The regulator insisted on ______ the original laboratory notebooks before closing the inquiry.
+examining
+to examine
+examine
+examined
+
+Under the settlement, the contractor undertook ______ all documented defects within ten days.
+to correct
+correcting
+correct
+that correct
+
+After legal advice, the supplier agreed ______ the disputed charge from future invoices.
+to remove
+removing
+remove
+that remove
+
+Despite repeated requests, the witness declined ______ beyond the written statement.
+to comment
+commenting
+comment
+that comment
+
+The agency refused ______ data collected without valid consent.
+to release
+releasing
+release
+that releasing
+
+The review board recommended that the revised figures ______ until the external audit was complete.
+not be published
+are not published
+not published
+do not publish
+
+The committee requested that no applicant ______ solely because of a formatting error.
+be excluded
+is excluded
+was excluded
+to be excluded
+
+It is advisable that the external reviewer ______ no role in the final procurement decision.
+have
+has
+had
+to have
+
+The demand that the missing records ______ before the hearing was granted.
+be restored
+are restored
+were restored
+to restore
+
+The proposal that each regional office ______ its own compliance register received broad support.
+maintain
+maintains
+maintained
+to maintain
+
+The panel recommended that the revised timetable ______ immediately after approval.
+should take effect
+should to take effect
+should took effect
+would take effect
+
+Any complaint must be recorded, ______ verbal or written.
+be it
+is it
+being it
+whether is
+
+The same disclosure rule applies, ______ a minor omission or a serious breach.
+whether it be
+whether it is being
+whether be it
+be whether it
+
+______ the revised estimate attracted little support from the technical panel.
+Suffice it to say that
+Sufficient it says that
+Suffice that to say it
+It suffice to say that
+
+If the archive must remain closed for another week, ______.
+so be it
+so it be
+be so it
+so is it
+
+______, the original chain-of-custody records must be preserved.
+Come what may
+Comes what may
+Come what might
+What may come
+
+______, the unresolved discrepancy still needs a documented explanation.
+Be that as it may
+That be as it may
+Be it that as may
+Be that it may as
+
+______ question the independence of the external panel, but the methodology should be clarified.
+Far be it from me to
+Far it be from me to
+Far be from me to
+It be far from me to
+
+The final hearing can be extended by one day, ______.
+if need be
+if needs be
+if needed be
+if need is
+
+The case numbers were replaced with codes lest the identities ______ during public disclosure.
+be inferred
+are inferred
+will be inferred
+were inferred
+
+The legal team suggested that the applicant ______ a fresh declaration rather than amend the old one.
+submit
+submits
+to submit
+submitted
+
+The consultant recommended ______ the sampling frame before collecting any additional data.
+revising
+to revise
+the team to revise
+revised
+
+The investigator advised the witness ______ a copy of every signed page.
+to keep
+keeping
+that keeping
+keep
+
+The guidance advises ______ access logs for at least five years.
+retaining
+to retain
+staff retain
+retained
+
+The authority required the contractor ______ a revised risk register within five working days.
+to submit
+submitting
+submit
+that submitting
+
+The licence permits accredited laboratories ______ electronic signatures on final reports.
+to use
+using
+use
+that use
+
+The code permits ______ encrypted copies on a certified external server.
+storing
+to store
+operators to storing
+stored
+
+The contract forbids subcontractors ______ unapproved third-party software.
+to install
+installing to
+install
+that install
+
+The regulator insisted on ______ the full audit trail rather than a summarized extract.
+seeing
+to see
+see
+seen
+
+The contractor undertook ______ replacement parts at no additional cost.
+to supply
+supplying
+supply
+that supply
+
+After mediation, both sides agreed ______ the disputed clause from the contract.
+to delete
+deleting
+delete
+that delete
+
+The reviewer declined ______ a conclusion until the original files had been restored.
+to reach
+reaching
+reach
+that reach
+
+The department refused ______ the unverified figures in its public statement.
+to include
+including
+include
+that including
+
+The records were duplicated lest a hardware failure ______ the only complete copy.
+destroy
+destroys
+destroyed
+would destroy
+
+The chair proposed that no member ______ directly with the supplier during deliberations.
+communicate
+communicates
+communicated
+to communicate
+/tn
+tln
+<c>
+Rewrite each sentence so that it means almost the same as the original. Use the word in brackets without changing it. Write BETWEEN THREE AND FIVE WORDS in the blank, including the given word.
+</c>
+The panel ____ be revised before the next cycle. (RECOMMENDED)
+recommended that the rule
+
+The chair ____ attend the full meeting. (INSISTED)
+insisted that every member
+
+Experts ____ postponed until the audit ended. (RECOMMENDED)
+recommended implementation be
+
+It ____ independently verify every file. (ESSENTIAL)
+is essential that staff
+
+The union ____ be withdrawn immediately. (DEMANDED)
+demanded that the rule
+
+The committee ____ an independent review. (PROPOSED)
+proposed setting up
+
+Teams ____ any relevant conflict of interest. (REQUIRED)
+are required to disclose
+
+The contract ____ made within thirty days. (STIPULATES)
+stipulates that payment be
+
+It ____ evidence be destroyed before the hearing begins. (IMPORTANT)
+is important that no
+
+The doctor ____ another medical opinion. (URGED)
+urged him to obtain
+
+The panel ____ revised before implementation. (BE)
+recommended the method
+
+The regulator ____ provide valid identification. (INSISTED)
+insisted that applicants
+
+It is ____ independently verified. (BE)
+essential that figures
+
+Investigators ____ participants be identified. (LEST)
+removed names lest
+
+The rule applies to every breach, ____ or serious. (BE)
+be it minor
+
+____ the committee remained unconvinced. (SUFFICE)
+suffice it to say that
+
+The deadline may be extended by one day, ____. (NEED)
+if need be
+
+____ to question the panel's professional judgment. (FAR)
+far be it from me
+
+If the publication date cannot be changed, ____. (SO)
+so be it
+
+____, the evidence remains incomplete. (BE)
+be that as it may
+/tln
